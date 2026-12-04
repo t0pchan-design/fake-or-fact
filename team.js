@@ -15,7 +15,12 @@
   try { drafts = JSON.parse(localStorage.getItem(DKEY)) || {}; } catch (e) {}
   var data = {};
   var cur = +sessionStorage.getItem("fof-tab:" + team.id) || 0;
-  var STOP = [["S", "С", "Источник"], ["T", "Т", "Время"], ["O", "О", "Др. источники"], ["P", "П", "Изображение"]];
+  var STOP = [
+    ["S", "С", "Кто автор? Можно ли ему доверять?"],
+    ["T", "Т", "Когда это опубликовано? Новость свежая?"],
+    ["O", "О", "Пишут ли об этом надёжные сайты и СМИ?"],
+    ["P", "П", "Фото настоящее? Что показал поиск по картинке? (Если фото нет — пропустите.)"]
+  ];
 
   // ---------- Каркас ----------
   var h = "";
@@ -38,10 +43,14 @@
     [["fake", "Фейк"], ["fact", "Факт"], ["scam", "Мошенничество"]].forEach(function (v) {
       s += '<label><input type="radio" name="verdict" value="' + v[0] + '">' + v[1] + "</label>";
     });
-    s += '</div></fieldset><fieldset><legend>Какие пункты «СТОП» применили</legend><div class="stop">';
-    STOP.forEach(function (p) { s += '<label><input type="checkbox" name="stop" value="' + p[0] + '"><b>' + p[1] + "</b><small>" + p[2] + "</small></label>"; });
-    s += "</div></fieldset>";
-    s += '<label class="lbl">Признаки, которые нашли</label><textarea name="signs"></textarea>';
+    s += '</div></fieldset><fieldset><legend>Проверка «СТОП»</legend>';
+    STOP.forEach(function (p) {
+      s += '<div class="stopq"><div class="q"><b>' + p[1] + "</b>" + p[2] + '</div><div class="ans">' +
+        '<label><input type="radio" name="stop-' + p[0] + '" value="ok">✅ Надёжно</label>' +
+        '<label><input type="radio" name="stop-' + p[0] + '" value="doubt">⚠️ Сомнительно</label></div></div>';
+    });
+    s += '<div class="stop-hint">Если сомнительных пунктов два или больше — не пересылай, проверяй дальше.</div></fieldset>';
+    s += '<label class="lbl">Что вас насторожило или, наоборот, убедило?</label><textarea name="signs"></textarea>';
     s += '<label class="lbl">Как проверяли</label><textarea name="how"></textarea>';
     s += '<label class="lbl">Что посоветуем читателю</label><textarea name="advice"></textarea>';
     s += '<div class="send-row"><button class="btn" type="submit">Отправить</button><span class="send-status"></span></div></form>';
@@ -51,19 +60,22 @@
   // ---------- Работа с формой ----------
   function readForm(f) {
     var stop = {};
-    f.querySelectorAll('input[name=stop]').forEach(function (c) { if (c.checked) stop[c.value] = true; });
+    STOP.forEach(function (p) {
+      var c = f.querySelector('input[name="stop-' + p[0] + '"]:checked');
+      if (c) stop[p[0]] = c.value;
+    });
     var v = f.querySelector("input[name=verdict]:checked");
     return { verdict: v ? v.value : "", stop: stop, signs: f.signs.value.trim(), how: f.how.value.trim(), advice: f.advice.value.trim() };
   }
   function fillForm(f, a) {
     f.querySelectorAll("input[name=verdict]").forEach(function (r) { r.checked = r.value === a.verdict; });
-    f.querySelectorAll("input[name=stop]").forEach(function (c) { c.checked = !!(a.stop && a.stop[c.value]); });
+    f.querySelectorAll(".stopq input").forEach(function (c) { c.checked = !!(a.stop && a.stop[c.name.slice(5)] === c.value); });
     f.signs.value = a.signs || ""; f.how.value = a.how || ""; f.advice.value = a.advice || "";
   }
   function same(a, b) {
     if (!a || !b) return false;
     return a.verdict === b.verdict && a.signs === (b.signs || "") && a.how === (b.how || "") && a.advice === (b.advice || "") &&
-      STOP.every(function (p) { return !!(a.stop || {})[p[0]] === !!(b.stop || {})[p[0]]; });
+      STOP.every(function (p) { return ((a.stop || {})[p[0]] || "") === ((b.stop || {})[p[0]] || ""); });
   }
 
   document.querySelectorAll("form.sheet").forEach(function (f) {
