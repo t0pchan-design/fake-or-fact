@@ -188,3 +188,13 @@ button { font: inherit; cursor: pointer; }
   body { background: #fff; }
   .qr-card { border: 1px solid #ccc; }
 }
+/* ---------- Проверка СТОП: вопросы с ответами ---------- */
+.stopq { border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.stopq .q { margin-bottom: 6px; }
+.stopq .q b { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--accent2); color: #fff; text-align: center; line-height: 26px; margin-right: 8px; }
+.stopq .ans { display: flex; gap: 8px; }
+.stopq .ans label { flex: 1; border: 2px solid var(--line); border-radius: 8px; padding: 6px; text-align: center; cursor: pointer; font-weight: 600; user-select: none; }
+.stopq input { display: none; }
+.stopq .ans label:has(input[value=ok]:checked) { border-color: var(--ok); background: #e8f6ee; }
+.stopq .ans label:has(input[value=doubt]:checked) { border-color: var(--scam); background: #fff4dc; }
+.stop-hint { font-size: 13px; color: var(--muted); }
