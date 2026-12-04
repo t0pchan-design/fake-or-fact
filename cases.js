@@ -67,7 +67,7 @@ window.FOF_CASES = {
       avatar: "НГ", color: "#d9534f",
       time: "вчера в 23:41",
       text: "Это вчера в нашем городе! Власти молчат, по телевизору ничего не покажут. Перешлите, пока не удалили!",
-      photo: "img/flood.jpg",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Flood_in_Krymsk_05.jpg",
       likes: "2 431", comments: "318", reposts: "1 207",
       commentList: [
         { name: "Ольга Петрова", text: "Ужас 😱 это где, на какой улице?" },
