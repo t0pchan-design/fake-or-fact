@@ -101,8 +101,8 @@
         if (open[key]) {
           h += '<div class="details">';
           if (a) {
-            var stop = Object.keys(a.stop || {}).map(function (x) { return { S: "С", T: "Т", O: "О", P: "П" }[x]; }).join(" ");
-            h += "<p><b>Вердикт:</b> " + esc(TYPE_LABEL[a.verdict] || "—") + " · <b>СТОП:</b> " + esc(stop || "—") + "</p><p><b>Признаки:</b> " + fmt(a.signs || "—") +
+            var stop = ["S", "T", "O", "P"].filter(function (x) { return (a.stop || {})[x]; }).map(function (x) { return { S: "С", T: "Т", O: "О", P: "П" }[x] + (a.stop[x] === "doubt" ? " ⚠️" : " ✅"); }).join(" · ");
+            h += "<p><b>Вердикт:</b> " + esc(TYPE_LABEL[a.verdict] || "—") + " · <b>СТОП:</b> " + esc(stop || "—") + "</p><p><b>Насторожило / убедило:</b> " + fmt(a.signs || "—") +
               "</p><p><b>Как проверяли:</b> " + fmt(a.how || "—") + "</p><p><b>Совет читателю:</b> " + fmt(a.advice || "—") + "</p>";
           } else h += "<p>Команда ещё не отправила лист.</p>";
           var ov = (sc.override || {})[cid] || "";
