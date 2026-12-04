@@ -5,7 +5,7 @@ window.FOF_CONFIG = {
   // Адрес базы Firebase Realtime Database (см. ИНСТРУКЦИЯ.md, шаг 2).
   // Пока пусто — сайт работает в «демо-режиме»: ответы видны только
   // на этом же компьютере (удобно, чтобы всё попробовать).
-  firebaseUrl: "",
+  firebaseUrl: "https://fake-or-fact-842e9-default-rtdb.europe-west1.firebasedatabase.app",
 
   // Название игры в базе. Поменяйте (например, "game2"), чтобы начать
   // с чистого листа, не удаляя старые ответы.
