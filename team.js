@@ -157,5 +157,5 @@
     c.textContent = ok ? (Store.remote ? "● на связи" : "") : "⚠ нет связи с сервером";
   });
   Store.watch(function (t) { data = t; update(); });
-  showTab(Math.min(cur, 2));
+  showTab(Math.min(cur, order.length - 1));
 })();
